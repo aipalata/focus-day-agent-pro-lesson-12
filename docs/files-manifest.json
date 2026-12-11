@@ -11,8 +11,8 @@
   },
   {
     "path": "README.md",
-    "size": 18677,
-    "sha256": "4cf3711c01ed1b555e7916a8ffd8b31975fb173fcf4950cb0703a6caf6f26688"
+    "size": 19083,
+    "sha256": "6d91dbd809b9b2ba9a743de171ca94710a9e252ea075f033ac35bd6c714fb0bd"
   },
   {
     "path": "api/index.mjs",
@@ -171,8 +171,8 @@
   },
   {
     "path": "scripts/package.mjs",
-    "size": 2750,
-    "sha256": "823d69a3fdc0c30a34add7df6fa1d2e943d12bdb5a0c6bd3afe6d9e244a34d22"
+    "size": 3092,
+    "sha256": "5eb470e37e306d3d1b8cf52d8c7df8b692b25d4a0bd9d29c5d857a2fdae3a4f4"
   },
   {
     "path": "src/agent.mjs",
@@ -223,5 +223,10 @@
     "path": "vercel.json",
     "size": 853,
     "sha256": "f8adb97f8eea731caa9d2f87052ccd8edb05b9c9d86d605ede9fc80bac1554e3"
+  },
+  {
+    "path": "Где что находится.txt",
+    "size": 10528,
+    "sha256": "6a3d6907522aa5322453ca359379c549c75dc3a280d934ac48975f305b266011"
   }
 ]
