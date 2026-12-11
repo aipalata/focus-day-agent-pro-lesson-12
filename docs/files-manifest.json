@@ -11,8 +11,8 @@
   },
   {
     "path": "README.md",
-    "size": 16689,
-    "sha256": "e0df53b63525fe2b3facaadacfe2c3a1f802fcd321a86a48607688536b8a5e11"
+    "size": 18677,
+    "sha256": "4cf3711c01ed1b555e7916a8ffd8b31975fb173fcf4950cb0703a6caf6f26688"
   },
   {
     "path": "api/index.mjs",
@@ -21,13 +21,18 @@
   },
   {
     "path": "docs/RELEASE.md",
-    "size": 2490,
-    "sha256": "0d7c5bbcf48205943021db5b58898c3acd3741be21d93414b8eb153940499904"
+    "size": 4512,
+    "sha256": "eccec14deaf8c7434bb731d2257443709da528d8d3b8f368c290f0eb9ce56d52"
   },
   {
     "path": "docs/VERCEL.md",
-    "size": 5978,
-    "sha256": "265d6336613fed648d55c769505f29adc307368386f4ef3e49211ec79b1238df"
+    "size": 7185,
+    "sha256": "5584a96c566f404321faa35b3d641885d8f6b17c552da7119150823e25a51539"
+  },
+  {
+    "path": "docs/deployed-checks.json",
+    "size": 4317,
+    "sha256": "093037901dd039676b880f65422c0c70f559ef0153c739ce89f7261d0f8a1b52"
   },
   {
     "path": "docs/live-checks.json",
@@ -80,9 +85,19 @@
     "sha256": "a7b21f00331a119fd4b407a523d59befd3dca81ef4eadb7bccab1f00b78a61cf"
   },
   {
+    "path": "docs/screenshots/07a-vercel-proposal.png",
+    "size": 218177,
+    "sha256": "393b8deaf6710ad28054deb88b0fc35ff43c9576d91cca53962f854c84a033aa"
+  },
+  {
+    "path": "docs/screenshots/07b-vercel-saved.png",
+    "size": 236400,
+    "sha256": "ff55a36f69709346da794a886fe8621472d8d174fbba3420eec5e916ded03de7"
+  },
+  {
     "path": "docs/screenshots/README.md",
-    "size": 2321,
-    "sha256": "7a10c26ebc5e6465230e5a51364a9c8e11d115ccc1937683a001e103859dd56a"
+    "size": 2825,
+    "sha256": "ed2e5bc2b54881f4156df1602b3200efabe31587f7150a14ac9ea91511adcc2d"
   },
   {
     "path": "docs/submission-checks.json",
@@ -140,6 +155,11 @@
     "sha256": "d1219d2b5ac2e3be8736a4780eddf7f889ee6ae8b4a82ffe1c2b5b2d0b688cb1"
   },
   {
+    "path": "scripts/check-deployed.mjs",
+    "size": 6260,
+    "sha256": "1713087eb170c5d3574d4377d0368afee2240c7204ec221be5abbe162e8676df"
+  },
+  {
     "path": "scripts/check-dialogue.mjs",
     "size": 3382,
     "sha256": "0cc17ec4b896b9d846e97c5a40531a8ca026b44346add66e3730bffb6591780c"
@@ -151,13 +171,13 @@
   },
   {
     "path": "scripts/package.mjs",
-    "size": 2625,
-    "sha256": "0267cfb19765ad449809ab376c91b1a7185d4f8a1209f2c7f30e4895001da42c"
+    "size": 2750,
+    "sha256": "823d69a3fdc0c30a34add7df6fa1d2e943d12bdb5a0c6bd3afe6d9e244a34d22"
   },
   {
     "path": "src/agent.mjs",
-    "size": 17014,
-    "sha256": "a891f5bcf40d8e1d7e71e0778874651fa5511226a33e7d61326f5486992121b2"
+    "size": 17455,
+    "sha256": "6334eb9349c32b3dd9ad599a8e501edb4fcc904a8eb369942fc3c2d1dd09b1d7"
   },
   {
     "path": "src/cloud.mjs",
@@ -166,8 +186,8 @@
   },
   {
     "path": "src/core.mjs",
-    "size": 10450,
-    "sha256": "8c12a01d2681c216e966f32b7d8a03e6c699954d4f1f4c4272e4b565a7869654"
+    "size": 10834,
+    "sha256": "e0d3b0929c7a373dd8519b0e7d31270738334ecbf45bbf6b84c6a70740137bad"
   },
   {
     "path": "src/server.mjs",
@@ -180,19 +200,24 @@
     "sha256": "29125db6802ab59e8372b929e13cd9f3f9897553c0b3c55aba991cdbafdc065a"
   },
   {
+    "path": "supabase/scheduler.sql",
+    "size": 1341,
+    "sha256": "846ab05ab2509b811679806c7cae63caca57a00706a0f6e1a6ad5d055e954381"
+  },
+  {
     "path": "supabase/schema.sql",
     "size": 4795,
     "sha256": "e2c188adba54a5247492e56dcce42e89f0c0bb50bccf9ecde648c2a5d77df9c1"
   },
   {
     "path": "tests/agent.test.mjs",
-    "size": 17313,
-    "sha256": "a57189fc6e65516c0589fc9ffa1973ee2b88507766d1565b2f331e1bfc8642f6"
+    "size": 18054,
+    "sha256": "2aa1ea7bd97785326cbea9d5b182f8dca407c97a8f3cdfca1100a189c4c9c21c"
   },
   {
     "path": "tests/cloud.test.mjs",
-    "size": 4053,
-    "sha256": "5a8085431d049287694442c991be846cc040e16236f559eb7a724eb4adfae077"
+    "size": 4312,
+    "sha256": "9529316a827a2063e04f518066c51150950bbe53e3c38819362c2936a151e8b8"
   },
   {
     "path": "vercel.json",

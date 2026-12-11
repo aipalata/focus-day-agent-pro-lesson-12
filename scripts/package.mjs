@@ -8,7 +8,9 @@ async function walk(dir){for(const entry of await readdir(resolve(root,dir),{wit
 for(const dir of ['src','api','public','tests','scripts','docs','examples','supabase'])await walk(dir);
 files.sort();
 const secrets=[];
-try{for(const line of (await readFile(resolve(root,'.env.local'),'utf8')).split('\n')){const value=line.slice(line.indexOf('=')+1).trim();if(line.includes('=')&&value.length>20)secrets.push(value);}}catch{}
+for(const envFile of ['.env.local','.env.cloud.local']){
+  try{for(const line of (await readFile(resolve(root,envFile),'utf8')).split('\n')){const m=line.match(/^([A-Z_]+)=(.*)$/);if(m&&/(KEY|TOKEN|SECRET|PASSWORD)$/.test(m[1])){const value=m[2].trim().replace(/^['"]|['"]$/g,'');if(value.length>20)secrets.push(value);}}}catch{}
+}
 const manifest=[];
 for(const file of files){
   if(/(^|\/)(node_modules|data|\.git|\.vercel|archives)(\/|$)/.test(file)||file.includes('.env.')&&file!=='.env.example')throw Error('Forbidden path: '+file);

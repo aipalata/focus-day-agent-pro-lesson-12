@@ -1,0 +1,124 @@
+{
+  "url": "https://focus-day-agent-pro-lesson-12.vercel.app",
+  "date": "2026-12-14",
+  "timezone": "Europe/Moscow",
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "storage": "Supabase PostgreSQL",
+  "startedAt": "2026-12-11T15:26:31.582Z",
+  "checks": [
+    {
+      "name": "Публичный доступ без авторизации",
+      "passed": true,
+      "at": "2026-12-11T15:26:32.398Z",
+      "httpStatus": 200,
+      "apiConfigured": true
+    },
+    {
+      "name": "Обычное планирование и повторная запись",
+      "passed": true,
+      "at": "2026-12-11T15:26:53.554Z",
+      "steps": 5,
+      "verified": true,
+      "idempotent": true,
+      "needsReviewAfterReload": false,
+      "calendarUnchangedBeforeApproval": true
+    },
+    {
+      "name": "Отказ пользователя",
+      "passed": true,
+      "at": "2026-12-11T15:27:20.450Z",
+      "calendarUnchanged": true
+    },
+    {
+      "name": "Новая срочная задача",
+      "passed": true,
+      "at": "2026-12-11T15:27:54.044Z",
+      "changes": [
+        {
+          "type": "same",
+          "after": "11:00–12:30",
+          "title": "Подготовить отчёт",
+          "before": "11:00–12:30",
+          "reason": "Сохранено прежнее время; срок 13:00 соблюдён.",
+          "taskId": "9eeb9ae2-53dc-43e5-9812-33d587116bfd"
+        },
+        {
+          "type": "same",
+          "after": "15:00–17:00",
+          "title": "Подготовить презентацию",
+          "before": "15:00–17:00",
+          "reason": "Сохранено прежнее время.",
+          "taskId": "bfce64fb-74e5-46e5-8989-dccf69f525f7"
+        },
+        {
+          "type": "move",
+          "after": "12:30–13:00",
+          "title": "Ответить на письма",
+          "before": "09:00–09:30",
+          "reason": "Перенесено после срочных задач высокого приоритета, до фиксированного обеда.",
+          "taskId": "688c3572-a8b2-45c4-bc33-f8d4ae2f6132"
+        },
+        {
+          "type": "same",
+          "after": "17:00–18:00",
+          "title": "Обновить инструкцию",
+          "before": "17:00–18:00",
+          "reason": "Сохранено прежнее время.",
+          "taskId": "1ecd313a-95d8-494d-9d92-66639272bf75"
+        },
+        {
+          "type": "add",
+          "after": "09:00–10:00",
+          "title": "Срочный расчёт",
+          "before": "Не запланировано",
+          "reason": "Срочная задача высокого приоритета размещена до срока 13:00.",
+          "taskId": "f7f1ca99-9107-4185-ad7d-8b9f6e226691"
+        }
+      ],
+      "calendarUnchangedBeforeApproval": true,
+      "verified": true
+    },
+    {
+      "name": "Перегрузка дня",
+      "passed": true,
+      "at": "2026-12-11T15:28:34.788Z",
+      "totalMinutes": 420,
+      "availableMinutes": 360,
+      "deficitMinutes": 60,
+      "unplaced": [
+        {
+          "title": "Обновить инструкцию",
+          "reason": "Не хватает непрерывного окна 60 минут: все доступное рабочее время занято более приоритетными задачами, срок до 18:00."
+        }
+      ],
+      "calendarUnchangedBeforeApproval": true
+    },
+    {
+      "name": "Запуск по расписанию через Supabase Cron",
+      "passed": true,
+      "at": "2026-12-11T15:30:12.553Z",
+      "scheduledAt": "2026-12-11T15:29:47.800Z",
+      "startedAt": "2026-12-11T15:30:00.196Z",
+      "delayMs": 12396,
+      "trigger": "schedule",
+      "calendarUnchangedBeforeApproval": true,
+      "verified": true
+    },
+    {
+      "name": "Маленький лимит",
+      "passed": true,
+      "at": "2026-12-11T15:30:17.068Z",
+      "steps": 1,
+      "status": "limit",
+      "calendarUnchanged": true
+    },
+    {
+      "name": "Изоляция данных другого посетителя",
+      "passed": true,
+      "at": "2026-12-11T15:30:17.468Z",
+      "separateWorkspace": true
+    }
+  ],
+  "finishedAt": "2026-12-11T15:30:17.468Z"
+}
