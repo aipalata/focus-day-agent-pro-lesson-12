@@ -15,6 +15,16 @@
     "sha256": "e0df53b63525fe2b3facaadacfe2c3a1f802fcd321a86a48607688536b8a5e11"
   },
   {
+    "path": "api/index.mjs",
+    "size": 2436,
+    "sha256": "4b1a6ebb77993d5cfa4143ba3124d755cf13e40a40fe9bc93537d9cc0bbdf08b"
+  },
+  {
+    "path": "docs/RELEASE.md",
+    "size": 2490,
+    "sha256": "0d7c5bbcf48205943021db5b58898c3acd3741be21d93414b8eb153940499904"
+  },
+  {
     "path": "docs/VERCEL.md",
     "size": 5978,
     "sha256": "265d6336613fed648d55c769505f29adc307368386f4ef3e49211ec79b1238df"
@@ -141,8 +151,8 @@
   },
   {
     "path": "scripts/package.mjs",
-    "size": 2619,
-    "sha256": "9b800f0b0ffb9516b001ab83e4ab5e47a9e1f19d1ee64304c1b494e57750b3d5"
+    "size": 2625,
+    "sha256": "0267cfb19765ad449809ab376c91b1a7185d4f8a1209f2c7f30e4895001da42c"
   },
   {
     "path": "src/agent.mjs",

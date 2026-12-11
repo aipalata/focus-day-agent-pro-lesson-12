@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 const root=resolve(import.meta.dirname,'..');
 const files=['README.md','package.json','package-lock.json','.env.example','.gitignore','vercel.json'];
 async function walk(dir){for(const entry of await readdir(resolve(root,dir),{withFileTypes:true})){const p=dir+'/'+entry.name;if(entry.isDirectory())await walk(p);else files.push(p);}}
-for(const dir of ['src','public','tests','scripts','docs','examples','supabase'])await walk(dir);
+for(const dir of ['src','api','public','tests','scripts','docs','examples','supabase'])await walk(dir);
 files.sort();
 const secrets=[];
 try{for(const line of (await readFile(resolve(root,'.env.local'),'utf8')).split('\n')){const value=line.slice(line.indexOf('=')+1).trim();if(line.includes('=')&&value.length>20)secrets.push(value);}}catch{}
