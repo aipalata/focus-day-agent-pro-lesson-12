@@ -7,7 +7,7 @@ class Backend{
   constructor(){this.rows=new Map();this.locks=new Map();this.calls=0;}
   async read(id){return {snapshot:structuredClone(this.rows.get(id))};}
   async acquire(id,lease){if(this.locks.has(id))return {busy:true};this.locks.set(id,lease);return this.read(id);}
-  async write(id,lease,snapshot,release=true){assert.equal(this.locks.get(id),lease);this.rows.set(id,structuredClone(snapshot));if(release)this.locks.delete(id);}
+  async write(id,lease,snapshot,release=true){assert.equal(this.locks.get(id),lease);const jsonb=v=>Array.isArray(v)?v.map(jsonb):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort((a,b)=>a.length-b.length||a.localeCompare(b)).map(k=>[k,jsonb(v[k])])):v;this.rows.set(id,jsonb(snapshot));if(release)this.locks.delete(id);}
   async release(id,lease){if(this.locks.get(id)===lease)this.locks.delete(id);}
   async reserve(){this.calls++;}
   async due(){return [...this.rows.keys()];}
@@ -33,6 +33,7 @@ test('cloud: независимые области, реальное повто�
   const approved=await request(recreated,id,'approve',body);assert.equal(approved.data.verified,true);
   assert.equal((await request(recreated,id,'approve',body)).data.idempotent,true);
   assert.equal((await request(recreated,id,'state?date='+date)).data.day.events.length,7);
+  assert.equal((await request(recreated,id,'state?date='+date)).data.needsReview,false);
   assert.equal((await request(recreated,other,'state?date='+date)).data.day.events.length,3);
 });
 test('cloud: блокировка, прерванный запуск и секрет cron',async()=>{

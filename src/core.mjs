@@ -31,7 +31,14 @@ export function seed(date) {
   };
 }
 export function fingerprint(day) {
-  return createHash('sha256').update(JSON.stringify(day)).digest('hex');
+  // PostgreSQL jsonb may reorder object keys without changing any data.
+  // Preserve array order, but make object serialization deterministic.
+  const canonical = value => Array.isArray(value)
+    ? value.map(canonical)
+    : value && typeof value === 'object'
+      ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]))
+      : value;
+  return createHash('sha256').update(JSON.stringify(canonical(day))).digest('hex');
 }
 export function freeWindows(day) {
   const fixed = day.events.filter(e => e.kind === 'fixed').sort((a, b) => minute(a.start) - minute(b.start));

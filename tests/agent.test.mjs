@@ -9,6 +9,14 @@ import { Agent, tickSchedules } from '../src/agent.mjs';
 import { createApp, ANNOTATION_STYLE_HASH } from '../src/server.mjs';
 
 const DATE='2026-12-14';
+test('отпечаток данных не зависит от порядка полей JSON, но замечает реальные изменения',()=>{
+  const day=seed(DATE);
+  const reorder=value=>Array.isArray(value)?value.map(reorder):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).reverse().map(k=>[k,reorder(value[k])])):value;
+  const restored=reorder(day);
+  assert.equal(fingerprint(restored),fingerprint(day));
+  restored.tasks[0].duration+=30;
+  assert.notEqual(fingerprint(restored),fingerprint(day));
+});
 function fixture(){const store=new Store(':memory:');store.mutate(s=>s.days[DATE]=seed(DATE));return store;}
 function planOf(day){const {placements,unplaced,summary,alternatives}=solve(day);return {placements,unplaced,summary,alternatives};}
 function proposal(store){const day=store.day(DATE);return store.prepare(DATE,'test',planOf(day),fingerprint(day));}
@@ -16,6 +24,7 @@ function scriptedModel(day,{invalidFirst=false}={}){
   let step=0;
   return async request=>{
     assert.equal(request.model,'gpt-6-luna');assert.equal(request.reasoning.effort,'xhigh');
+    for(const name of ['check_plan','prepare_plan'])assert.deepEqual(request.tools.find(t=>t.name===name).parameters.properties.placements.items.properties.taskId.enum,day.tasks.map(t=>t.id));
     const call=(name,args={})=>({type:'function_call',name,arguments:JSON.stringify(args),call_id:`${step}-${name}`});
     let output;
     if(step===0)output=[call('get_tasks'),call('read_calendar')];

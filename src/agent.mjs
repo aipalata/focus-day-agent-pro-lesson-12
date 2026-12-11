@@ -21,6 +21,17 @@ export const TOOLS=[
   tool('report_current','Сохранить отчёт об актуальности плана. Допустимо лишь если все задачи уже размещены и кодовая проверка проходит.'),
 ];
 
+function toolsForDay(day) {
+  const taskIds=day.tasks.map(task=>task.id);
+  if(!taskIds.length)return TOOLS;
+  return TOOLS.map(tool=>{
+    if(!['check_plan','prepare_plan'].includes(tool.name))return tool;
+    const scoped=structuredClone(tool);
+    for(const field of ['placements','unplaced'])scoped.parameters.properties[field].items.properties.taskId={type:'string',enum:taskIds};
+    return scoped;
+  });
+}
+
 const INSTRUCTIONS=`Ты — русскоязычный агент планирования дня приложения «Фокус».
 Для поручений по планированию самостоятельно используй инструменты: get_tasks и read_calendar → при необходимости find_schedule → check_plan → prepare_plan. Не выдавай придуманный текстовый план вместо вызова инструментов.
 После первого подтверждённого плана пользователь продолжает диалог. Учитывай историю и последнюю команду, не подменяй новое сообщение стандартным поручением. Для ответа на вопрос или уточнения сначала прочитай get_tasks и read_calendar, затем ответь по актуальным данным. Если нужны изменения расписания, подготовь проверенное предложение для отдельного подтверждения. Не объявляй текстовый ответ выполненным изменением.
@@ -88,7 +99,7 @@ export class Agent {
       for(let step=1;step<=run.maxSteps;step++) {
         store.updateRun(run.id,{steps:step,message:`Обращение к модели ${step} из ${run.maxSteps}.`});
         store.log(run.id,{type:'model',step,message:`${MODEL} · Extra High · запрос ${step}/${run.maxSteps}`});
-        const response=await this.modelCall({model:MODEL,reasoning:{effort:EFFORT},instructions:INSTRUCTIONS,input,tools:TOOLS,tool_choice:'auto',parallel_tool_calls:true,max_output_tokens:7000,store:false,include:['reasoning.encrypted_content']});
+        const response=await this.modelCall({model:MODEL,reasoning:{effort:EFFORT},instructions:INSTRUCTIONS,input,tools:toolsForDay(store.day(run.date)),tool_choice:'auto',parallel_tool_calls:true,max_output_tokens:7000,store:false,include:['reasoning.encrypted_content']});
         if(response.status==='failed'||response.status==='incomplete') throw new Error(`Модель не завершила ответ: ${response.incomplete_details?.reason||response.error?.message||response.status}. Промежуточный журнал сохранён.`);
         const output=response.output||[];
         input.push(...output);
