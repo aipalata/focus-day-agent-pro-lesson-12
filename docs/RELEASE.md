@@ -12,6 +12,7 @@
 - Открытый репозиторий: https://github.com/aipalata/focus-day-agent-pro-lesson-12.
 - ZIP в папке «Занятие 12» Google Drive: https://drive.google.com/file/d/18qM-s2qCTdO7pj9Exkjg6goH071_mP8s/view.
 - Ключи, cookie, серверные секреты и пользовательские базы исключены из материалов.
+- Путеводитель с кликабельными ссылками: [Google Документ](https://docs.google.com/document/d/1TerAOwGo-OIA0lywInbaCgbznmQ-T81CXXB__hjnOxQ/edit) и файл «Где что находится.pdf» в корне проекта и ZIP. PDF на Drive заменяет прежний TXT по той же ссылке.
 
 ## Облачное хранение
 

@@ -6,13 +6,13 @@
   },
   {
     "path": ".gitignore",
-    "size": 89,
-    "sha256": "193ec7167095861e065de577f91d462e53e4b0e5aecb3c054d2bbe2e9ded5c90"
+    "size": 97,
+    "sha256": "d02a3219079a16ab0258e8040013abeff3aedc59bbb459f2d9cd4179d5f73e66"
   },
   {
     "path": "README.md",
-    "size": 19083,
-    "sha256": "6d91dbd809b9b2ba9a743de171ca94710a9e252ea075f033ac35bd6c714fb0bd"
+    "size": 19090,
+    "sha256": "8186fb4e3feffd567d1be5968a9442d9911e6f428d904eab943011466c8553f6"
   },
   {
     "path": "api/index.mjs",
@@ -21,8 +21,8 @@
   },
   {
     "path": "docs/RELEASE.md",
-    "size": 4512,
-    "sha256": "eccec14deaf8c7434bb731d2257443709da528d8d3b8f368c290f0eb9ce56d52"
+    "size": 4871,
+    "sha256": "b33cb688239ffbd8ccc9d6f4ba3c8c730a046167dec725028e85178f9993c4c8"
   },
   {
     "path": "docs/VERCEL.md",
@@ -172,7 +172,7 @@
   {
     "path": "scripts/package.mjs",
     "size": 3092,
-    "sha256": "5eb470e37e306d3d1b8cf52d8c7df8b692b25d4a0bd9d29c5d857a2fdae3a4f4"
+    "sha256": "3e1068931e0a1426fee49772e908be74d9e34a01d2607ff62caacb2cdb475433"
   },
   {
     "path": "src/agent.mjs",
@@ -225,8 +225,8 @@
     "sha256": "f8adb97f8eea731caa9d2f87052ccd8edb05b9c9d86d605ede9fc80bac1554e3"
   },
   {
-    "path": "Где что находится.txt",
-    "size": 10528,
-    "sha256": "6a3d6907522aa5322453ca359379c549c75dc3a280d934ac48975f305b266011"
+    "path": "Где что находится.pdf",
+    "size": 65488,
+    "sha256": "144ca93efac53fcc45c756c1321a44d3edbe83756c96414cb8e9a0d214bc5637"
   }
 ]

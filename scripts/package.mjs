@@ -3,7 +3,7 @@ import {resolve,relative} from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const root=resolve(import.meta.dirname,'..');
-const files=['README.md','Где что находится.txt','package.json','package-lock.json','.env.example','.gitignore','vercel.json'];
+const files=['README.md','Где что находится.pdf','package.json','package-lock.json','.env.example','.gitignore','vercel.json'];
 async function walk(dir){for(const entry of await readdir(resolve(root,dir),{withFileTypes:true})){const p=dir+'/'+entry.name;if(entry.isDirectory())await walk(p);else files.push(p);}}
 for(const dir of ['src','api','public','tests','scripts','docs','examples','supabase'])await walk(dir);
 files.sort();
