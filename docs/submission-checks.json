@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Europe/Moscow",
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "startedAt": "2026-12-11T14:39:03.417Z",
+  "checks": [
+    {
+      "name": "Обычное планирование",
+      "passed": true,
+      "at": "2026-12-11T14:40:57.479Z",
+      "runId": "62cf7a08-6fc7-4949-b2a3-dd11688a6a08",
+      "steps": 6,
+      "verified": true,
+      "idempotent": true,
+      "calendarUnchangedBeforeApproval": true
+    },
+    {
+      "name": "Отказ пользователя",
+      "passed": true,
+      "at": "2026-12-11T14:41:41.295Z",
+      "runId": "dfa900ad-608f-41f3-9490-0d0c6a52546c",
+      "calendarUnchanged": true
+    },
+    {
+      "name": "Новая срочная задача",
+      "passed": true,
+      "at": "2026-12-11T14:42:26.803Z",
+      "runId": "e9839e1c-f119-4f2c-9050-37d49ba7a5f7",
+      "changes": [
+        {
+          "taskId": "1791c1ed-3563-4baa-b534-aafb0f6719c6",
+          "title": "Подготовить отчёт",
+          "before": "11:00–12:30",
+          "after": "11:00–12:30",
+          "type": "same",
+          "reason": "Сохранено прежнее время; задача завершается до срока 13:00."
+        },
+        {
+          "taskId": "228e9802-d17a-431f-bf42-7e9264d68ff0",
+          "title": "Подготовить презентацию",
+          "before": "15:00–17:00",
+          "after": "15:00–17:00",
+          "type": "same",
+          "reason": "Сохранено прежнее время."
+        },
+        {
+          "taskId": "2c0ab39c-17e8-4321-a863-d94ca321e9ed",
+          "title": "Ответить на письма",
+          "before": "09:00–09:30",
+          "after": "12:30–13:00",
+          "type": "move",
+          "reason": "Перенесено с 09:00, чтобы освободить время для высокоприоритетного расчёта."
+        },
+        {
+          "taskId": "59be0cc1-392d-40d5-8b1b-22bc65a8f108",
+          "title": "Обновить инструкцию",
+          "before": "17:00–18:00",
+          "after": "17:00–18:00",
+          "type": "same",
+          "reason": "Сохранено прежнее время."
+        },
+        {
+          "taskId": "bf0e82b3-6cc1-4cef-b0b1-6b3ed636c34c",
+          "title": "Срочный расчёт",
+          "before": "Не запланировано",
+          "after": "09:00–10:00",
+          "type": "add",
+          "reason": "Размещён первым до срока 13:00 с учётом высокого приоритета."
+        }
+      ],
+      "calendarUnchangedBeforeApproval": true
+    },
+    {
+      "name": "Перегрузка дня",
+      "passed": true,
+      "at": "2026-12-11T15:01:00.411Z",
+      "runId": "11fe142b-74b3-4bcd-8810-2006363917fd",
+      "totalMinutes": 420,
+      "availableMinutes": 360,
+      "deficitMinutes": 60,
+      "unplaced": [
+        {
+          "title": "Обновить инструкцию",
+          "taskId": "0354e274-ebbe-4f1d-9cce-fc1583a289d6",
+          "reason": "Нет свободного непрерывного часа в рабочих интервалах после размещения более приоритетных задач и фиксированных событий."
+        }
+      ],
+      "calendarUnchangedBeforeApproval": true
+    },
+    {
+      "name": "Запуск по расписанию",
+      "passed": true,
+      "at": "2026-12-11T15:02:47.903Z",
+      "runId": "1d5cfcec-9633-417d-96e4-2ae1db522cc0",
+      "scheduledAt": "2026-12-11T15:02:36.194Z",
+      "startedAt": "2026-12-11T15:02:36.548Z",
+      "calendarUnchangedBeforeApproval": true
+    },
+    {
+      "name": "Маленький лимит",
+      "passed": true,
+      "at": "2026-12-11T15:03:14.642Z",
+      "runId": "178ff571-22d1-445b-a442-8368f06feaeb",
+      "steps": 1,
+      "status": "limit",
+      "calendarUnchanged": true
+    }
+  ],
+  "finishedAt": "2026-12-11T15:03:14.643Z"
+}

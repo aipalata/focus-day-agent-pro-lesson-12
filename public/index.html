@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20372c">
+  <title>Фокус — план дня</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2320372c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23d9eea4' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23d9eea4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="masthead-inner">
+    <a class="brand" href="/" aria-label="Фокус, главная"><span class="brand-mark" aria-hidden="true"><i></i></span><span>Фокус<small>План дня с AI-агентом</small></span></a>
+    <div class="header-right"><span class="pill dark">PRO / 12</span><span id="connection" class="connection">Подключаемся…</span></div>
+  </div></header>
+  <div class="page">
+    <section class="intro"><div><p class="eyebrow">Меньше суеты. Больше сделанного.</p><h1>День, в котором всё на месте.</h1><p class="lead">Агент планирует. Вы принимаете решение.</p></div><div class="day-controls"><label for="date">Выбранный день</label><input id="date" type="date" required><span class="subtle">Москва · UTC+3 · 09:00–18:00</span></div></section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section class="stats" aria-label="Сводка дня" id="stats"></section>
+    <div class="workspace">
+      <section class="panel tasks-panel" aria-labelledby="tasks-heading">
+        <div class="panel-heading"><div><p class="eyebrow">01 / Собрать</p><h2 id="tasks-heading">Задачи</h2></div><button class="icon-button" id="show-task" aria-label="Добавить задачу" aria-expanded="false">+</button></div>
+        <form id="task-form" class="inline-form" hidden>
+          <label>Название<input name="title" maxlength="180" required placeholder="Что нужно сделать?"></label>
+          <div class="form-row"><label>Минут<input name="duration" type="number" min="5" max="540" step="5" value="30" required></label><label>Завершить до<input name="deadline" type="time" value="18:00" required></label></div>
+          <label>Приоритет<select name="priority"><option value="high">Высокий</option><option value="medium" selected>Средний</option><option value="low">Низкий</option></select></label>
+          <button class="button primary" type="submit">Добавить задачу</button>
+        </form>
+        <div id="tasks" class="task-list"></div>
+        <div class="panel-foot">Каждая задача — один непрерывный интервал. Нажмите на задачу, чтобы изменить её.</div>
+      </section>
+      <section class="panel calendar-panel" aria-labelledby="calendar-heading">
+        <div class="panel-heading"><div><p class="eyebrow">02 / Расположить</p><h2 id="calendar-heading">Календарь дня</h2></div><span class="pill" id="calendar-date"></span></div>
+        <div class="legend"><span><i class="dot fixed"></i>Фиксировано</span><span><i class="dot planned"></i>Сохранённый план</span></div>
+        <div id="calendar" class="calendar"></div>
+        <details class="event-details"><summary>Добавить фиксированное событие</summary><form id="event-form" class="inline-form"><label>Название<input name="title" required maxlength="180" placeholder="Например, встреча"></label><div class="form-row"><label>Начало<input type="time" name="start" value="16:00" required></label><label>Конец<input type="time" name="end" value="16:30" required></label></div><button class="button secondary">Добавить событие</button></form></details>
+        <div class="panel-foot"><span aria-hidden="true">⌑</span> Фиксированные события защищены от переноса.</div>
+      </section>
+      <section class="panel agent-panel" aria-labelledby="agent-heading">
+        <div class="panel-heading"><div><p class="eyebrow">03 / Согласовать</p><h2 id="agent-heading">Ваш AI-планировщик</h2></div><span class="agent-mark" aria-hidden="true">✳</span></div>
+        <div class="agent-content">
+          <div class="model-info"><span class="pill">GPT-6 Luna · Extra High</span><button id="seed" class="reset-data" type="button" title="Восстановить учебные задачи и календарь выбранного дня" aria-label="Восстановить учебные данные"><span aria-hidden="true">↻</span> Восстановить данные</button></div>
+          <div id="conversation" class="chat-thread" role="log" aria-label="Диалог с агентом" aria-live="polite" hidden></div>
+          <label class="field-label" id="goal-label" for="goal">Поручение агенту</label><textarea id="goal" rows="4" maxlength="4000" placeholder="Введите новое поручение агенту"></textarea>
+          <div class="run-controls"><label class="limit-label" for="limit">Лимит обращений <input id="limit" type="number" min="1" max="20" value="10"></label><button class="button primary" id="run">Составить план <span aria-hidden="true">↗</span></button></div>
+          <div class="safety-note">Календарь изменится только после вашего подтверждения.</div>
+          <div id="run-status" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+    <section id="proposal" class="panel proposal" aria-label="Предложение плана и подтверждение изменений"></section>
+    <div class="lower-grid">
+      <section class="panel schedule-panel" aria-labelledby="schedule-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Самостоятельно, в нужный момент</p><h2 id="schedule-heading">Повторная проверка</h2></div><span class="outline-icon" aria-hidden="true">◷</span></div>
+        <div class="schedule-content"><p class="description" id="schedule-description">Агент прочитает обновления и предложит пересмотр плана. Оставьте приложение и сервер включёнными.</p><form id="schedule-form"><label for="schedule-at">Дата и время проверки · Москва</label><div class="schedule-actions"><input id="schedule-at" type="datetime-local" required><button class="button secondary">Назначить</button></div></form><button class="text-button" id="schedule-minute">Назначить один запуск через минуту ↗</button><div id="schedules"></div></div>
+      </section>
+      <section class="panel log-panel" aria-labelledby="log-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Все действия видны</p><h2 id="log-heading">Журнал агента</h2></div><select id="history" aria-label="История запусков"><option>Запусков пока нет</option></select></div>
+        <div id="log" class="log"></div>
+      </section>
+    </div>
+    <section class="panel lab-panel">
+      <button id="lab-toggle" class="lab-toggle" aria-expanded="false" aria-controls="lab"><span><span class="eyebrow">Учебный режим</span><strong>Лаборатория проверок</strong><small>Исходные данные и шесть сценариев из задания</small></span><span id="lab-chevron" aria-hidden="true">+</span></button>
+      <div id="lab" hidden><div class="lab-toolbar"><p>Перед каждой независимой проверкой нажмите «Восстановить данные» в карточке агента. Это заменит задачи и календарь выбранного дня; история запусков останется.</p></div><div class="lab-cards" id="lab-cards"></div><div class="lab-actions"><button class="button secondary" id="urgent">+ Срочный расчёт · 60 мин</button><button class="button secondary" id="overload">+ Правки заказчика · 60 мин</button><button class="button secondary" id="small-limit">Установить лимит 1</button><button class="button primary" id="check-lab">Проверить задачи агентом <span aria-hidden="true">↗</span></button></div><div id="lab-feedback" class="lab-feedback" role="status" aria-live="polite"></div><p class="lab-note">Кнопки добавляют данные, но не запускают анализ. Нажмите «Проверить задачи агентом», чтобы получить предложение. До вашего подтверждения календарь не изменится.</p></div>
+    </section>
+    <footer><span>Фокус / Автономные AI-агенты</span><span id="storage-label">Локальное хранение · ключ остаётся на сервере</span></footer>
+  </div>
+  <dialog id="edit-dialog"><form id="edit-form"><div class="dialog-heading"><h2>Изменить задачу</h2><button type="button" class="icon-button" id="close-edit" aria-label="Закрыть">×</button></div><input name="id" type="hidden"><label>Название<input name="title" maxlength="180" required></label><div class="form-row"><label>Минут<input name="duration" type="number" min="5" max="540" step="5" required></label><label>Завершить до<input name="deadline" type="time" required></label></div><label>Приоритет<select name="priority"><option value="high">Высокий</option><option value="medium">Средний</option><option value="low">Низкий</option></select></label><p class="description">Изменение задачи потребует повторного анализа плана.</p><button type="submit" class="button primary">Сохранить задачу</button></form></dialog>
+</body>
+</html>

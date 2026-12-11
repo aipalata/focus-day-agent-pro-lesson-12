@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-14",
+  "start": "09:00",
+  "end": "18:00",
+  "tasks": [
+    {
+      "id": "bc4de8a4-7413-42b6-ab7c-25f60df495b0",
+      "title": "Подготовить отчёт",
+      "duration": 90,
+      "priority": "high",
+      "deadline": "13:00"
+    },
+    {
+      "id": "9f0a4d0e-16b1-4657-9024-527b11359bc2",
+      "title": "Подготовить презентацию",
+      "duration": 120,
+      "priority": "high",
+      "deadline": "18:00"
+    },
+    {
+      "id": "180cdea1-37f5-481c-a797-981b5d9737ff",
+      "title": "Ответить на письма",
+      "duration": 30,
+      "priority": "medium",
+      "deadline": "18:00"
+    },
+    {
+      "id": "0b32d1fe-7a66-4f37-b2b3-90c844122fc4",
+      "title": "Обновить инструкцию",
+      "duration": 60,
+      "priority": "low",
+      "deadline": "18:00"
+    }
+  ],
+  "events": [
+    {
+      "id": "f8d10a20-25a9-41ae-a2c1-62a8a3864fb3",
+      "title": "Встреча с командой",
+      "start": "10:00",
+      "end": "11:00",
+      "kind": "fixed"
+    },
+    {
+      "id": "f6ca3ef6-cd24-49db-9751-2b9335670e7e",
+      "title": "Обед",
+      "start": "13:00",
+      "end": "14:00",
+      "kind": "fixed"
+    },
+    {
+      "id": "0d03446f-d51d-4163-8a84-fb973f68a90c",
+      "title": "Встреча с клиентом",
+      "start": "14:00",
+      "end": "15:00",
+      "kind": "fixed"
+    }
+  ]
+}
